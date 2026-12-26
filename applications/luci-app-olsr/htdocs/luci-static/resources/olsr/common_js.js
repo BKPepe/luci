@@ -1,6 +1,5 @@
 'use strict';
 'require rpc';
-'require uci';
 'require view';
 'require baseclass';
 
@@ -73,7 +72,7 @@ const olsrview = view.extend({
 	callGetJsonStatus: rpc.declare({
 		object: 'olsrinfo',
 		method: 'getjsondata',
-		params: ['otable', 'v4_port', 'v6_port'],
+		params: ['otable'],
 	}),
 
 	callGetHosts: rpc.declare({
@@ -84,12 +83,10 @@ const olsrview = view.extend({
 	fetch_jsoninfo(otable) {
 		let jsonreq4 = '';
 		let jsonreq6 = '';
-		const v4_port = parseInt(uci.get('olsrd', 'olsrd_jsoninfo', 'port') || '') || 9090;
-		const v6_port = parseInt(uci.get('olsrd6', 'olsrd_jsoninfo', 'port') || '') || 9090;
 		let json;
 		let self = this;
 		return new Promise(function (resolve, reject) {
-			L.resolveDefault(self.callGetJsonStatus(otable, v4_port, v6_port), {})
+			L.resolveDefault(self.callGetJsonStatus(otable), {})
 				.then(function (res) {
 					json = res;
 
